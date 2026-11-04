@@ -99,4 +99,9 @@ typedef struct{
 
 }TipoListaMovimento;
 
+void gotoxy(int x, int y); // Função para posicionar o cursor na tela
+void limpaOP();            // Função para limpar o campo OP 
+void limpaMsg();           // Função para limpar o campo MSG    
+void tela();               // Função para desenhar a tela e o cabeçalho do sistema
+
 #endif

@@ -1,0 +1,17 @@
+/*
+ALUNO: Lucas Henrique Dutra
+RA: 424778-2026
+TURMA: 2ºC
+DATA: 03/11/2026
+
+FUNCAO QUE LIMPA O CAMPO OP
+*/
+
+#include "funcoes.h"
+
+void limpaOP()
+{
+
+    gotoxy(7, 24);
+    printf("                                                                    ");
+}

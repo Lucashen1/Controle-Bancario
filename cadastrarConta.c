@@ -8,7 +8,7 @@ DATA: 04/11/2026
 #include "funcoes.h"
 
 //Cadastra a conta
-void cadastrarConta(TipoLista *Lista){
+void cadastrarConta(TipoLista *L){
 
     int opcao;
 
@@ -21,45 +21,47 @@ void cadastrarConta(TipoLista *Lista){
         do{
 
             system("cls");
-            tela();
             telaConta();
+            tela();
+            
 
-            gotoxy(26,9);
-            printf("Digite os dados da conta");
+            gotoxy(9,23);
+            printf("Digite os dados da conta ou 0 para voltar ao menu");
 
-            gotoxy(46,10);
+            gotoxy(44,6);
             scanf("%d", &conta.codigo_conta);
 
-            aux = buscarConta(Lista, conta.codigo_conta);
+            aux = buscarConta(L, conta.codigo_conta);
 
             if(aux != NULL){
 
                 limpaMsg();
-                gotoxy(26,9);
+                gotoxy(9,23);
                 printf("Codigo ja existente!");
                 getch();
-                return;
 
-            } else if(conta.codigo_conta == 0){
+            } 
+            
+            if(conta.codigo_conta == 0){
 
                 limpaMsg();
-                gotoxy(26,9);
-                printf("O codigo tem que ser maior que 0");
+                gotoxy(9,23);
+                printf("Cadastro finalizado");
                 getch();
-                return;
             }
 
         }while(aux != NULL || conta.codigo_conta == 0);
 
-        gotoxy(44, 11);
+
+        gotoxy(44, 8);
         fflush(stdin);
         fgets(conta.banco, 50, stdin);
     
-        gotoxy(44, 12);
+        gotoxy(44, 10);
         fflush(stdin); // Agência
         fgets(conta.agencia, 10, stdin);
 
-        gotoxy(44, 13);// Número da conta
+        gotoxy(44, 12);// Número da conta
         fflush(stdin);
         fgets(conta.numero_conta, 30, stdin);
 
@@ -71,26 +73,30 @@ void cadastrarConta(TipoLista *Lista){
 
 
         // Saldo inicial
-        gotoxy(44, 15);
+        gotoxy(44, 16);
         scanf("%f", &conta.vl_saldo); 
 
 
         //Limite de credito
-        gotoxy(44, 16);
+        gotoxy(44, 18);
         scanf("%f", &conta.vl_limite);
 
-        gotoxy(44, 17);
+        gotoxy(44, 20);
         fflush(stdin);
         fgets(conta.status, 10, stdin);
 
         limpaMsg();
         limpaOP();
-        gotoxy(26,9);
+        gotoxy(9,23);
         printf("Deseja confirmar o cadastro? 1- SIM 2- NAO");
+        gotoxy(9,24);
         scanf("%d", &op);
 
         if(op == 2){
 
+            limpaMsg();
+            limpaOP();
+            gotoxy(9,23);
             printf("Cadastro finalizado");
             getch();
             return;
@@ -103,12 +109,13 @@ void cadastrarConta(TipoLista *Lista){
             ContaBancaria novo = (ContaBancaria)malloc(sizeof(TipoItem));
             novo->conteudo = conta;
 
-            gotoxy(27, 10);
+            gotoxy(20, 8);
             printf("1 - Cadastrar no inicio da lista");
-            gotoxy(27, 11);
+            gotoxy(20, 10);
             printf("2 - Cadastrar em uma posicao especifica da lista");
-            gotoxy(27, 12);
+            gotoxy(20, 12);
             printf("3 - Cadastrar no final da lista");
+            gotoxy(9,23);
             scanf("%d", &opcao);
 
             switch (opcao)
@@ -116,73 +123,34 @@ void cadastrarConta(TipoLista *Lista){
                 //Cadastra no começo da lista
                 case  1:
 
-                    cadastrarPrimeiro;
+                    cadastraPrimeiro(L, novo);
                     break;
                 
                 case 2: //Adiciona em uma posicao especifica
                     
-                    aux = Lista->primeiro;
-                    while (op <= 0)
-                    {   
-                        limpaMsg();
-                        limpaOP();
-                        gotoxy(9,26);
-                        printf("Digite a posicao para incluir");   
-                        scanf("%d", &op);
-
-                        if(op < 0){
-                            
-                            limpaMsg();
-                            printf("Valor invalido");
-                        }
-                    }
-                    
-                    if(Lista->primeiro == NULL){
-
-                        Lista->primeiro = novo;
-                        Lista->ultimo = novo;
-                        novo->anterior == NULL;
-
-                    } else if(Lista->primeiro != NULL){
-
-                        if(op == 1){
-
-                            aux->anterior = novo;
-                            novo->proximo = aux;
-                            Lista->primeiro = novo;
-
-                        } else{
-
-                            aux = Lista->primeiro;
-                            while (aux != NULL)
-                            {
-                                
-                                
-                            }
-                            
-                        }
-                    
-                    } 
-
+                    cadastraPosicao(L, novo);
                     break;
 
                 case 3: //Adiciona ao final da lista
 
-                    aux = Lista->ultimo;
-                    aux->proximo = novo;
-                    novo->anterior = aux;
-                    novo->proximo = NULL;
-
-                    Lista->ultimo = novo;
-                    break;
                     
                 default:
                     break;
             }
         }
 
+        limpaMsg();
+        limpaOP();
+        gotoxy(9,23);
+        printf("Deseja comecar um novo cadastro?");
+        gotoxy(9,24);
         scanf("%d", &opcao);
+
     }while(opcao == 1);
+
+
+    gotoxy(9,23);
+    printf("Cadastro finalizado");
 
     return;
 }

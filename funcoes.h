@@ -105,4 +105,13 @@ void limpaOP(); // Função para limpar o campo OP
 void tela();
 void telaConta(); // Tela para exibir os campos de cadastro de conta bancaria
 
+//Funcao para buscar a conta pelo codigo
+ContaBancaria buscarConta(TipoLista *Lista, int codigo);
+
+//Funcoes para cadastro de conta bancaria
+void cadastrarConta();
+void cadastraPrimeiro(TipoLista *L, ContaBancaria conta);
+void cadastraPosicao(TipoLista *L, ContaBancaria conta);
+
+
 #endif

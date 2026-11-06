@@ -5,12 +5,12 @@
 #include "funcoes.h"
 
 //Caso a opçao for registrar no inicio da lista 
-void registraPrimeiro(TipoLista *L, ContaBancaria conta){
+void cadastraPrimeiro(TipoLista *L, ContaBancaria conta){
 
     ContaBancaria aux = L->primeiro;
 
     //Se a lista estiver vazia
-    if(L == NULL){
+    if(L->primeiro == NULL){
 
         L->primeiro = conta;
         L->ultimo = conta;

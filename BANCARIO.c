@@ -20,7 +20,8 @@ int main()
     M.ultimo = NULL;
 
     do
-    {
+    {   
+        system("cls");
         tela(); // Chama a função para desenhar a tela e o cabeçalho do sistema
         gotoxy(26, 5);
         printf(" ----- MENU DE PRINCIPAL -----\n");

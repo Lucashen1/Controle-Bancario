@@ -1,3 +1,5 @@
+#include "funcoes.h"
+
 void telaConta() // Tela para exibir os campos de cadastro de conta bancaria
 {
     // Cada linha exibe um campo fixo para preenchimento

@@ -18,7 +18,7 @@ ContaBancaria buscarConta(TipoLista *Lista, int codigo){
         //Retorna caso ache um codigo cadastrado igual ao valor digitado
         if(aux->conteudo.codigo_conta == codigo){
 
-            return;
+            break;
         }
 
         aux = aux->proximo;

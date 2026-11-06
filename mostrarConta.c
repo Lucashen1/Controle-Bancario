@@ -1,3 +1,11 @@
+/*
+ALUNO: Joao Vitor Bernardes  RA - 438381-2026
+DATA: 03/11/2026
+*/
+
+
+#include "funcoes.h"
+
 void mostrarConta(reg_conta Conta) // Função auxiliar para mostrar todos os dados de uma conta
 {
     gotoxy(27, 10);

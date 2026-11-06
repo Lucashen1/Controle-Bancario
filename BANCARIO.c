@@ -50,22 +50,22 @@ int main()
         switch (opcao)
         {
         case 1:
-            cadastrarConta(&L); // Chama a função para cadastrar uma conta
+            //cadastrarConta(&L); // Chama a função para cadastrar uma conta
             break;
         case 2:
-            removerConta(&L); // Chama a função para remover uma conta
+            //removerConta(&L); // Chama a função para remover uma conta
             break;
         case 3:
-            consultarConta(&L); // Chama a função para consultar uma conta
+            //consultarConta(&L); // Chama a função para consultar uma conta
             break;
         case 4:
-            alterarConta(&L); // Chama a função para alterar uma conta
+            //alterarConta(&L); // Chama a função para alterar uma conta
             break;
         case 5:
-            movimentacaoFinanceira(&L, &M); // Chama a função para realizar movimentações financeiras
+            //movimentacaoFinanceira(&L, &M); // Chama a funcao para realizar movimentações financeiras
             break;
         case 6:
-            historicoMovimentacoes(&M); // Chama a função para exibir o histórico de movimentações
+            //historicoMovimentacoes(&M); // Chama a funcao para exibir o histórico de movimentações
             break;
         case 7:
             // Finalizar Programa

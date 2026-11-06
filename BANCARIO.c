@@ -50,7 +50,7 @@ int main()
         switch (opcao)
         {
         case 1:
-            //cadastrarConta(&L); // Chama a função para cadastrar uma conta
+            cadastrarConta(&L); // Chama a função para cadastrar uma conta
             break;
         case 2:
             //removerConta(&L); // Chama a função para remover uma conta

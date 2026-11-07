@@ -9,7 +9,7 @@ Funcao que cadastra a conta bancaria na ultima posicao
 
 #include "funcoes.h"
 
-void cadastraUltimo(TipoLista *L, ContaBancaria conta){
+void cadastrarUltimo(TipoLista *L, ContaBancaria conta){
 
     ContaBancaria aux;
 

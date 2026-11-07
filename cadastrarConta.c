@@ -138,17 +138,17 @@ void cadastrarConta(TipoLista *L){
             
                 case  1: //Cadastra no começo da lista
 
-                    cadastraPrimeiro(L, novo);
+                    cadastrarPrimeiro(L, novo);
                     break;
                 
                 case 2: //Adiciona em uma posicao especifica
                     
-                    cadastraPosicao(L, novo);
+                    cadastrarPosicao(L, novo);
                     break;
 
                 case 3: //Adiciona ao final da lista
 
-                    cadastraUltimo(L, novo);
+                    cadastrarUltimo(L, novo);
                     break;
 
                 default:

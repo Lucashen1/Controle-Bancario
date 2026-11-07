@@ -9,7 +9,7 @@ Funcao que coloca a conta bancaria em uma posicao especifica da lista
 
 #include "funcoes.h"
 
-void cadastraPosicao(TipoLista *L, ContaBancaria conta){
+void cadastrarPosicao(TipoLista *L, ContaBancaria conta){
 
     system("cls");
     tela();

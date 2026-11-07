@@ -3,6 +3,8 @@ ALUNO: Lucas Henrique Dutra
 RA: 424778-2026
 TURMA: 2ºC
 DATA: 06/11/2026
+
+Funcao que coloca a conta bancaria em uma posicao especifica da lista
 */
 
 #include "funcoes.h"
@@ -18,12 +20,14 @@ void cadastraPosicao(TipoLista *L, ContaBancaria conta){
     count = 1;
     posicao = -1;
 
+    //Vaidacao que o valor vai ser maior que 0
     while (posicao <= 0){
 
         gotoxy(9,23);
         printf("Digite a posicao ou 0 para cancelar: ");
         scanf("%d", &posicao);
         
+        //Se a opcao for 0 cancela a operacao
         if(posicao == 0){
 
             limpaMsg();
@@ -42,7 +46,8 @@ void cadastraPosicao(TipoLista *L, ContaBancaria conta){
         }
     }
 
-    if(posicao == 1 && L->primeiro == NULL){
+    //Se a lista estiver vazia adiciona na primeira e ultima posicao
+    if(L->primeiro == NULL){
 
         L->primeiro = conta;
         L->ultimo = conta;
@@ -53,34 +58,48 @@ void cadastraPosicao(TipoLista *L, ContaBancaria conta){
 
         aux = L->primeiro;
 
+        //Verifica se a posicao existe na fila
         while (aux != NULL && count < posicao){
 
             aux = aux->proximo;
             count++;
         }
 
-        aux2 = aux->anterior;
-        conta->proximo = aux;
-        conta->anterior = aux2;
-        aux->anterior = conta;
-        aux2->proximo = conta;
+        //Caso seja igual a primeira posicao
+        if(aux == L->primeiro){
 
-        if(posicao == 1){
-
+            aux->anterior = conta;
+            conta->proximo = aux;
             L->primeiro = conta;
+            conta->anterior = NULL;
 
-        } 
-        if(conta->proximo == NULL){
+        //Caso seja igual a ultima ou nulo
+        } else if(aux == L->ultimo || aux == NULL){
 
+            L->ultimo->proximo = conta;
+            conta->anterior = L->ultimo;
             L->ultimo = conta;
+            conta->proximo = NULL;
+
+        //Caso seja uma posicao sem proximo/anterio nulo
+        } else{
+
+            aux2 = aux->anterior;
+            conta->anterior = aux2;
+            conta->proximo = aux;
+            aux->anterior = conta;
+            aux2->proximo = conta;
+            
         }
         
     }
 
+    //Limpa a tela e diz em qual posicao foi adicionada
     limpaMsg();
     limpaOP();
     gotoxy(9,23);
-    printf("Cadastro feito na posicao %d", posicao);
+    printf("Cadastro feito na posicao %d", count);
+    getch();
     
     
 }

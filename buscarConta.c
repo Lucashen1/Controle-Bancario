@@ -3,6 +3,8 @@ ALUNO: Lucas Henrique Dutra
 RA: 424778-2026
 TURMA: 2ºC
 DATA: 04/11/2026
+
+Funcao que busca a conta bancaria pelo seu codigo unico e retorna a conta bancaria
 */
 
 #include "funcoes.h"

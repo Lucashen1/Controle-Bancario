@@ -3,21 +3,26 @@ ALUNO: Lucas Henrique Dutra
 RA: 424778-2026
 TURMA: 2ºC
 DATA: 04/11/2026
+
+Cadastro de Conta Bancária e Inserção na Lista Duplamente Encadeada
 */
 
 #include "funcoes.h"
 
-//Cadastra a conta
+
 void cadastrarConta(TipoLista *L){
 
+    //Recebe valor do do while abaixo 
     int opcao;
 
+    //Pergunta se quer cadastrar outra conta bancaria apos o cadastro de uma
     do{
 
         ContaBancaria aux;
         reg_conta conta;
         int op;
 
+        //Confirma que o codigo e um numero valido e nao tenha nenhum registro com o mesmo valor
         do{
 
             system("cls");
@@ -42,6 +47,7 @@ void cadastrarConta(TipoLista *L){
 
             } 
             
+            //Se digiar 0 o cadastro é finalizado
             if(conta.codigo_conta == 0){
 
                 limpaMsg();
@@ -53,38 +59,41 @@ void cadastrarConta(TipoLista *L){
         }while(aux != NULL || conta.codigo_conta == 0);
 
 
+        //Nome do banco
         gotoxy(44, 8);
         fflush(stdin);
         fgets(conta.banco, 50, stdin);
     
+        //Agência
         gotoxy(44, 10);
-        fflush(stdin); // Agência
+        fflush(stdin); 
         fgets(conta.agencia, 10, stdin);
 
-        gotoxy(44, 12);// Número da conta
+        //Número da conta
+        gotoxy(44, 12);
         fflush(stdin);
         fgets(conta.numero_conta, 30, stdin);
-
 
         //tipo de conta
         gotoxy(44, 14);
         fflush(stdin);
         fgets(conta.tipo_conta, 20, stdin);
 
-
-        // Saldo inicial
+        //Saldo inicial
         gotoxy(44, 16);
         scanf("%f", &conta.vl_saldo); 
-
 
         //Limite de credito
         gotoxy(44, 18);
         scanf("%f", &conta.vl_limite);
 
+        //Status da conta
         gotoxy(44, 20);
         fflush(stdin);
         fgets(conta.status, 10, stdin);
 
+
+        //Confirmacao de cadastro
         limpaMsg();
         limpaOP();
         gotoxy(9,23);
@@ -92,6 +101,7 @@ void cadastrarConta(TipoLista *L){
         gotoxy(9,24);
         scanf("%d", &op);
 
+        //Se for NAO o cadastro é finalizado
         if(op == 2){
 
             limpaMsg();
@@ -106,7 +116,11 @@ void cadastrarConta(TipoLista *L){
             system("cls");
             tela();
             int count = 1;
+
+            //Cria uma alocacao na memoria
             ContaBancaria novo = (ContaBancaria)malloc(sizeof(TipoItem));
+
+            //Adiciona a conta com os valores pegos em conteudo
             novo->conteudo = conta;
 
             gotoxy(20, 8);
@@ -118,10 +132,11 @@ void cadastrarConta(TipoLista *L){
             gotoxy(9,23);
             scanf("%d", &opcao);
 
+            //Escolha da posicao da conta bancaria na lista
             switch (opcao)
             {
-                //Cadastra no começo da lista
-                case  1:
+            
+                case  1: //Cadastra no começo da lista
 
                     cadastraPrimeiro(L, novo);
                     break;
@@ -133,24 +148,33 @@ void cadastrarConta(TipoLista *L){
 
                 case 3: //Adiciona ao final da lista
 
-                    
+                    cadastraUltimo(L, novo);
+                    break;
+
                 default:
+
+                    gotoxy(9,23);
+                    printf("Posicao invalida");
                     break;
             }
         }
 
+        //Pergunta se quer cadastrar outra conta bancaria
         limpaMsg();
         limpaOP();
         gotoxy(9,23);
-        printf("Deseja comecar um novo cadastro?");
+        printf("Deseja comecar um novo cadastro? 1- SIM 2- NAO");
         gotoxy(9,24);
         scanf("%d", &opcao);
 
     }while(opcao == 1);
 
-
+    //Caso opcao seja 2 ele retorna ao menu
+    limpaMsg();
+    limpaOP();
     gotoxy(9,23);
     printf("Cadastro finalizado");
+    getch();
 
     return;
 }

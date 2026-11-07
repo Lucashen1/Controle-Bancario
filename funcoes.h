@@ -112,6 +112,7 @@ ContaBancaria buscarConta(TipoLista *Lista, int codigo);
 void cadastrarConta();
 void cadastraPrimeiro(TipoLista *L, ContaBancaria conta);
 void cadastraPosicao(TipoLista *L, ContaBancaria conta);
+void cadastraUltimo(TipoLista *L, ContaBancaria conta);
 
 
 #endif

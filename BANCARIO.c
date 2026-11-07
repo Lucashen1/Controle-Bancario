@@ -54,7 +54,7 @@ int main()
             cadastrarConta(&L); // Chama a função para cadastrar uma conta
             break;
         case 2:
-            //removerConta(&L); // Chama a função para remover uma conta
+            removerConta(&L); // Chama a função para remover uma conta
             break;
         case 3:
             consultaConta(&L); // Chama a função para consultar uma conta

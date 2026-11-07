@@ -3,6 +3,8 @@ ALUNO: Lucas Henrique Dutra
 RA: 424778-2026
 TURMA: 2C
 DATA: 06/11/2026
+
+Funcao que cadastra a conta bancaria na ultima posicao
 */
 
 #include "funcoes.h"
@@ -23,6 +25,7 @@ void cadastraUltimo(TipoLista *L, ContaBancaria conta){
 
         aux = L->ultimo;
         conta->anterior = aux;
+        aux->proximo = conta;
         L->ultimo = conta;
         conta->proximo = NULL;
 

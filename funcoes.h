@@ -109,10 +109,11 @@ void telaConta(); // Tela para exibir os campos de cadastro de conta bancaria
 ContaBancaria buscarConta(TipoLista *Lista, int codigo);
 
 //Funcoes para cadastro de conta bancaria
-void cadastrarConta();
+void cadastrarConta(TipoLista *L);
 void cadastraPrimeiro(TipoLista *L, ContaBancaria conta);
 void cadastraPosicao(TipoLista *L, ContaBancaria conta);
 void cadastraUltimo(TipoLista *L, ContaBancaria conta);
 
-
+//Funcao teste para consulta
+void consultaConta(TipoLista *L);
 #endif

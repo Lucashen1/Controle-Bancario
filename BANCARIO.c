@@ -57,7 +57,7 @@ int main()
             //removerConta(&L); // Chama a função para remover uma conta
             break;
         case 3:
-            //consultarConta(&L); // Chama a função para consultar uma conta
+            consultaConta(&L); // Chama a função para consultar uma conta
             break;
         case 4:
             //alterarConta(&L); // Chama a função para alterar uma conta

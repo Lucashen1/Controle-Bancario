@@ -1,5 +1,5 @@
 // Joao Vitor Bernardes RA: 436381-2026
-#include "Funcoes.h"
+#include "funcoes.h"
 
 // Função para alterar dados das contas
 void alterarConta(TipoLista *L)

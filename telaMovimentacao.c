@@ -51,30 +51,30 @@ void telaMovimentacao(){
 
 
     //RECEBEDOR
-    gotoxy(41,5);
+    gotoxy(42,5);
     printf("PARA: ");
 
-    gotoxy(3, 6);
+    gotoxy(43, 6);
     printf("CODIGO.............:");
 
-    gotoxy(3, 8);
+    gotoxy(43, 8);
     printf("1 - BANCO..........:");
 
-    gotoxy(3, 10);
+    gotoxy(43, 10);
     printf("2 - AGENCIA........:");
 
-    gotoxy(3, 12);
+    gotoxy(43, 12);
     printf("3 - NUMERO CONTA...:");
 
-    gotoxy(3, 14);
+    gotoxy(43, 14);
     printf("4 - TIPO DE CONTA..:");
 
-    gotoxy(3, 16);
+    gotoxy(43, 16);
     printf("5 - SALDO..........:");
 
-    gotoxy(3, 18);
+    gotoxy(43, 18);
     printf("6 - LIMITE.........:");
 
-    gotoxy(3, 20);
+    gotoxy(43, 20);
     printf("7 - STATUS.........:");
 }

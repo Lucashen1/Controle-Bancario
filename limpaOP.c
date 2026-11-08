@@ -12,6 +12,6 @@ FUNCAO QUE LIMPA O CAMPO OP
 void limpaOP()
 {
 
-    gotoxy(7, 24);
+    gotoxy(7, 26);
     printf("                                                                    ");
 }

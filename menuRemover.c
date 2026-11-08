@@ -1,5 +1,5 @@
 // Aluno: Joao Vitor Bernardes RA 438381 - 2026
-#include "Funcoes.h"
+#include "funcoes.h"
 
 void removerConta(TipoLista *L)
 {
@@ -25,7 +25,7 @@ void removerConta(TipoLista *L)
         printf("5 - Voltar ao menu principal");
 
         // Lê a opção escolhida pelo usuário
-        gotoxy(07, 23);
+        gotoxy(07, 25);
         printf("Digite sua Opcao.: ");
         scanf("%d", &opcao); // Le a opcao do usuario
 
@@ -53,7 +53,7 @@ void removerConta(TipoLista *L)
             mostrarConta(inicio->conteudo);
             int confirmacaoInicio;
 
-            gotoxy(07, 23);
+            gotoxy(07, 25);
             printf("Digite 1 para confirmar a remocao da conta ou 0 para cancelar: ");
             scanf("%d", &confirmacaoInicio);
 
@@ -107,7 +107,7 @@ void removerConta(TipoLista *L)
             mostrarConta(final->conteudo);
             int confirmacaoFinal;
 
-            gotoxy(07, 23);
+            gotoxy(07, 25);
             printf("Digite 1 para confirmar a remocao da conta ou 0 para cancelar: ");
             scanf("%d", &confirmacaoFinal);
 
@@ -154,7 +154,7 @@ void removerConta(TipoLista *L)
             // Solicita ao usuário a posição da conta a ser removida
             int posicao;
             tela();
-            gotoxy(07, 23);
+            gotoxy(07, 25);
             printf("Digite a posicao da conta a ser removida: ");
             scanf("%d", &posicao);
 
@@ -178,7 +178,7 @@ void removerConta(TipoLista *L)
             mostrarConta(posicaoEspecifica->conteudo);
 
             int confirmacaoPosicao;
-            gotoxy(07, 23);
+            gotoxy(07, 25);
             printf("Digite 1 para confirmar a remocao da conta ou 0 para cancelar: ");
             scanf("%d", &confirmacaoPosicao);
 
@@ -232,7 +232,7 @@ void removerConta(TipoLista *L)
             // Solicita ao usuário o código da conta a ser removida
             int codigoContaRemover;
             tela();
-            gotoxy(07, 23);
+            gotoxy(07, 25);
             printf("Digite o codigo da conta a ser removida: ");
             scanf("%d", &codigoContaRemover);
 
@@ -262,7 +262,7 @@ void removerConta(TipoLista *L)
                 mostrarConta(atualCodigo->conteudo);
 
                 int confirmacaoCodigo;
-                gotoxy(07, 23);
+                gotoxy(07, 25);
                 printf("Digite 1 para confirmar a remocao da conta ou 0 para cancelar: ");
                 scanf("%d", &confirmacaoCodigo);
 

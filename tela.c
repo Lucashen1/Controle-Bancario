@@ -19,13 +19,13 @@ void tela()
         printf("-");
         gotoxy(i, 3);
         printf("-");
-        gotoxy(i, 25);
+        gotoxy(i, 27);
         printf("-");
-        gotoxy(i, 22);
+        gotoxy(i, 24);
         printf("-");
     }
 
-    for (int i = 1; i <= 25; i++)
+    for (int i = 1; i <= 27; i++)
     {
 
         gotoxy(0, i);
@@ -41,9 +41,9 @@ void tela()
     printf("SISTEMA BANCARIO");
     gotoxy(61, 1);
     printf("Estrutura de dados");
-    gotoxy(2, 24);
+    gotoxy(2, 26);
     printf("OPCAO:");
-    gotoxy(2, 23);
+    gotoxy(2, 25);
     printf("MSG:");
 
 }

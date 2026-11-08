@@ -42,7 +42,7 @@ int main()
         printf("7 - Finalizar Programa");
 
         // Lê a opção escolhida pelo usuário
-        gotoxy(07, 23);
+        gotoxy(07, 25);
         printf("Digite sua Opcao.: ");
         scanf("%d", &opcao);
 
@@ -63,7 +63,7 @@ int main()
             //alterarConta(&L); // Chama a função para alterar uma conta
             break;
         case 5:
-            //movimentacaoFinanceira(&L, &M); // Chama a funcao para realizar movimentações financeiras
+            movimentacaoFinanceira(&L, &M); // Chama a funcao para realizar movimentações financeiras
             break;
         case 6:
             //historicoMovimentacoes(&M); // Chama a funcao para exibir o histórico de movimentações

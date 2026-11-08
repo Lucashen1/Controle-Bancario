@@ -12,6 +12,6 @@ FUNCAO QUE LIMPA O CAMPO MSG
 void limpaMsg()
 {
 
-    gotoxy(7, 23);
+    gotoxy(7, 25);
     printf("                                                                    ");
 }

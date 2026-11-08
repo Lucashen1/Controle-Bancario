@@ -104,16 +104,25 @@ void limpaMsg(); // Função para limpar o campo MSG
 void limpaOP(); // Função para limpar o campo OP
 void tela();
 void telaConta(); // Tela para exibir os campos de cadastro de conta bancaria
+void telaMovimentacao();
 
 //Funcao para buscar a conta pelo codigo
 ContaBancaria buscarConta(TipoLista *Lista, int codigo);
 
 //Funcoes para cadastro de conta bancaria
 void cadastrarConta(TipoLista *L);
-void cadastraPrimeiro(TipoLista *L, ContaBancaria conta);
-void cadastraPosicao(TipoLista *L, ContaBancaria conta);
-void cadastraUltimo(TipoLista *L, ContaBancaria conta);
+void cadastrarPrimeiro(TipoLista *L, ContaBancaria conta);
+void cadastrarPosicao(TipoLista *L, ContaBancaria conta);
+void cadastrarUltimo(TipoLista *L, ContaBancaria conta);
 
 //Funcao teste para consulta
 void consultaConta(TipoLista *L);
+void mostrarConta(reg_conta Conta);
+
+//Funcao para remover cadastro de conta
+void removerConta(TipoLista *L);
+
+//Funcao para movimentacao financeira
+void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M);
+
 #endif

@@ -23,8 +23,9 @@ void cadastrarPosicao(TipoLista *L, ContaBancaria conta){
     //Vaidacao que o valor vai ser maior que 0
     while (posicao <= 0){
 
-        gotoxy(9,23);
+        gotoxy(9,25);
         printf("Digite a posicao ou 0 para cancelar: ");
+        gotoxy(9,26);
         scanf("%d", &posicao);
         
         //Se a opcao for 0 cancela a operacao
@@ -32,7 +33,7 @@ void cadastrarPosicao(TipoLista *L, ContaBancaria conta){
 
             limpaMsg();
             limpaOP();
-            gotoxy(9,23);
+            gotoxy(9,25);
             printf("Registro cancelado");
             return;
 
@@ -40,7 +41,7 @@ void cadastrarPosicao(TipoLista *L, ContaBancaria conta){
 
             limpaMsg();
             limpaOP();
-            gotoxy(9,27);
+            gotoxy(9,25);
             printf("Valor invalido");
 
         }
@@ -97,7 +98,7 @@ void cadastrarPosicao(TipoLista *L, ContaBancaria conta){
     //Limpa a tela e diz em qual posicao foi adicionada
     limpaMsg();
     limpaOP();
-    gotoxy(9,23);
+    gotoxy(9,25);
     printf("Cadastro feito na posicao %d", count);
     getch();
     

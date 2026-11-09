@@ -46,15 +46,12 @@ void leArquivoMovimentacao(TipoListaMovimento *M)
             M->ultimo->proximo = novo;        /* próximo do antigo último aponta para o novo */
             M->ultimo          = novo;        /* atualiza o ponteiro para o último nó */
         }
-        
-        movimentacoes_carregadas++; /* Incrementa contador de registros carregados */
     }
 
     /* Verifica se houve erro durante a leitura do arquivo */
     if (ferror(arquivo))
     {
         printf("ERRO: Problema ao ler arquivo de movimentacoes!");
-        erros++;
     }
 
     /* Fecha o arquivo após a leitura */

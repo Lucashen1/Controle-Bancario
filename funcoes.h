@@ -128,4 +128,10 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M);
 // Funcao para alterar dados da conta
 void alterarConta(TipoLista *L);
 
+// Funcoes para ler e salvar as contas e as movimentações
+void leArquivoConta(TipoLista *L);
+void salvaArquivoConta(TipoLista *L);
+void leArquivoMovimentacao(TipoLista *L, TipoMovimeto *M);
+void salvaArquivoMovimentacao(TipoLista *L, TipoMovimeto *M);
+
 #endif

@@ -2,8 +2,8 @@
 Controle bancario - 2 Semestre 2ºA - UNICIVE 
 
 ALUNOS 
-**Lucas Henrique Dutra RA: 424778-2026
-**Joao Vitor Bernardes RA:  438381-2026
+- Lucas Henrique Dutra RA: 424778-2026
+- Joao Vitor Bernardes RA: 438381-2026
 
 Professor - Lendario Rodney
 
@@ -17,7 +17,7 @@ Objetivo: Criar um programa de controle bancario onde o usuario pode:
 - Movimentar valores de uma conta para outra
 - Consultar o historico das movimentações
 
-E ao final, salvar todas as açoes por fim sair do programa.
+E ao final, salvar todas as açoes e por fim sair do programa.
 
 Para rodar o programa, você precisará de um compilador C instalado na sua máquina (gcc).
 

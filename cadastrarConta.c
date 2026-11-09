@@ -54,6 +54,7 @@ void cadastrarConta(TipoLista *L){
                 gotoxy(9,25);
                 printf("Cadastro finalizado");
                 getch();
+                return;
             }
 
         }while(aux != NULL || conta.codigo_conta == 0);

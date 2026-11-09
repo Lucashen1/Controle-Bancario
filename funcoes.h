@@ -125,4 +125,7 @@ void removerConta(TipoLista *L);
 //Funcao para movimentacao financeira
 void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M);
 
+// Funcao para alterar dados da conta
+void alterarConta(TipoLista *L);
+
 #endif

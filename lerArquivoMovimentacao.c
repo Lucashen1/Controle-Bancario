@@ -16,10 +16,10 @@ void leArquivoMovimentacao(TipoListaMovimento *M)
     // Lê registros enquanto houver blocos completos no arquivo
     while (fread(&mov, sizeof(reg_movimento), 1, arq) == 1)
     {
-        /* Aloca memória para um novo nó da lista duplamente encadeada */
+        // Aloca memória para um novo nó da lista duplamente encadeada
         Movimentacao novo = (Movimentacao) malloc(sizeof(TipoMovimento));
         
-        /* Verifica se malloc falhou */
+        // Verifica se malloc falhou
         if (novo == NULL)
         {
             // Em caso de falha, informa e contabiliza o erro

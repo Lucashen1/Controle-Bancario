@@ -131,7 +131,7 @@ void alterarConta(TipoLista *L);
 // Funcoes para ler e salvar as contas e as movimentações
 void leArquivoConta(TipoLista *L);
 void salvaArquivoConta(TipoLista *L);
-void leArquivoMovimentacao(TipoLista *L, TipoMovimeto *M);
-void salvaArquivoMovimentacao(TipoLista *L, TipoMovimeto *M);
+void leArquivoMovimentacao(TipoMovimeto *M);
+void salvaArquivoMovimentacao(TipoMovimeto *M);
 
 #endif

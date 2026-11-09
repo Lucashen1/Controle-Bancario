@@ -19,8 +19,9 @@ int main()
     M.primeiro = NULL;
     M.ultimo = NULL;
 
-    // Le arquivo da conta
+    // Le arquivo da conta e movimentação
     lerArquivoConta(&L);
+    lerArquivoMovimentacao(&M);
 
     do
     {
@@ -87,8 +88,9 @@ int main()
 
     } while (opcao != 7); // Continua no loop enquanto a opção escolhida não for 7 (Finalizar Programa)
 
-    // Salva arquivo da conta
+    // Salva arquivo da conta e movimentação
     salvarArquivoConta(&L);
+    salvarArquivoMovementacao(&M);
 
     // Mensagem de encerramento do programa
     tela();

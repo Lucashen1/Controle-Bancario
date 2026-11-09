@@ -15,6 +15,8 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
 
     int codigoPagador, codigoRecebedor;
     ContaBancaria pagador, recebedor;
+    double valorTransferencia;
+    Movimentacao novo;
 
     gotoxy(9,25);
     printf("Digite o codigo do pagador");
@@ -71,23 +73,70 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
     } else{
 
         gotoxy(66, 6);
-        printf("%d", pagador->conteudo.codigo_conta);
+        printf("%d", recebedor->conteudo.codigo_conta);
         gotoxy(66, 8);
-        printf("%s", pagador->conteudo.banco);
+        printf("%s", recebedor->conteudo.banco);
         gotoxy(66, 10);
-        printf("%s", pagador->conteudo.agencia);
+        printf("%s", recebedor->conteudo.agencia);
         gotoxy(66, 12);
-        printf("%s", pagador->conteudo.numero_conta);
+        printf("%s", recebedor->conteudo.numero_conta);
         gotoxy(66, 14);
-        printf("%s", pagador->conteudo.tipo_conta);
+        printf("%s", recebedor->conteudo.tipo_conta);
         gotoxy(66, 16);
-        printf("%.2f", pagador->conteudo.vl_saldo);
+        printf("%.2f", recebedor->conteudo.vl_saldo);
         gotoxy(66, 18);
-        printf("%.2f", pagador->conteudo.vl_limite);
+        printf("%.2f", recebedor->conteudo.vl_limite);
         gotoxy(66, 20);
-        printf("%s", pagador->conteudo.status);
+        printf("%s", recebedor->conteudo.status);
+
+        while (valorTransferencia > pagador->conteudo.vl_limite)
+        {
+
+            limpaMsg();
+            limpaOP();
+            gotoxy(9,25);
+            printf("Valor da transferencia ou 0 para cancelar");
+
+            gotoxy(9,26);
+            printf("R$ ");
+            gotoxy(13, 26);
+            scanf("%lf", &valorTransferencia);
+
+            if(valorTransferencia > pagador->conteudo.vl_limite){
+
+                limpaMsg();
+                limpaOP();
+                gotoxy(9,25);
+                printf("Valor acima do limite");
+                getch();
+
+            } else if(valorTransferencia == 0){
+
+                limpaMsg();
+                gotoxy(9,25);
+                printf("Movimentacao finalizada");
+                getch();
+                return;
+
+            }
+
+
+        }
+
+
+        recebedor->conteudo.vl_saldo += valorTransferencia;
+
+        novo = (Movimentacao)malloc(sizeof(TipoMovimento));
+
+        if
+        
+        
+
+
 
     }
+
+
 
 
 

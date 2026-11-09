@@ -82,11 +82,12 @@ void cadastrarConta(TipoLista *L){
 
         //Saldo inicial
         gotoxy(50, 16);
-        scanf("%f", &conta.vl_saldo); 
+        scanf("%lf", &conta.vl_saldo); 
 
         //Limite de credito
+        conta.vl_limite = conta.vl_saldo + (conta.vl_saldo * 0.3);
         gotoxy(50, 18);
-        scanf("%f", &conta.vl_limite);
+        printf("%.2f", conta.vl_limite);
 
         //Status da conta
         gotoxy(50, 20);

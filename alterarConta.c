@@ -24,7 +24,7 @@ void alterarConta(TipoLista *L)
         gotoxy(55, 7);
         scanf("%d", &codigo); // Le o codigo da conta
 
-        resultado = pesquisa(L, codigo); // Procura a conta na lista
+        resultado = buscarConta(L, codigo); // Procura a conta na lista
 
         system("cls");
         tela();

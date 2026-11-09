@@ -60,7 +60,7 @@ int main()
             consultaConta(&L); // Chama a função para consultar uma conta
             break;
         case 4:
-            //alterarConta(&L); // Chama a função para alterar uma conta
+            alterarConta(&L); // Chama a função para alterar uma conta
             break;
         case 5:
             movimentacaoFinanceira(&L, &M); // Chama a funcao para realizar movimentações financeiras

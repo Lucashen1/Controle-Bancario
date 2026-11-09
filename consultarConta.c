@@ -31,7 +31,7 @@ void consultaConta(TipoLista *L){
         printf("3 - Consulta em ordem de posicao");
 
         gotoxy(9,25);
-        printf("Escolha uma opcao");
+        printf("Escolha uma opcao ou digite 0 para voltar ao menu");
         gotoxy(9,26);
         scanf("%d", &op);
 
@@ -117,6 +117,8 @@ void consultaConta(TipoLista *L){
 
                     mostrarConta(aux->conteudo);
                     getch();
+
+                    aux = aux->proximo;
                 }
 
                 break;

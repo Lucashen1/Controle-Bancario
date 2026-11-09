@@ -11,9 +11,6 @@ Funcao que coloca a conta bancaria em uma posicao especifica da lista
 
 void cadastrarPosicao(TipoLista *L, ContaBancaria conta){
 
-    system("cls");
-    tela();
-
     int posicao, count;
     ContaBancaria aux, aux2;
 
@@ -23,6 +20,8 @@ void cadastrarPosicao(TipoLista *L, ContaBancaria conta){
     //Vaidacao que o valor vai ser maior que 0
     while (posicao <= 0){
 
+        limpaMsg();
+        limpaOP();
         gotoxy(9,25);
         printf("Digite a posicao ou 0 para cancelar: ");
         gotoxy(9,26);

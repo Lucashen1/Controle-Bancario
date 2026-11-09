@@ -6,7 +6,7 @@ void leArquivoMovimentacao(TipoListaMovimento *M)
     FILE *arq = fopen("movimentacoes.dat", "rb");
 
     /* Se o arquivo não existe ainda, não é erro — é a primeira execução */
-    if (arq == NULL) 
+    if (arquivo == NULL) 
     {
         return; /* Nada a carregar, retorna sem modificar a lista */
     }
@@ -51,12 +51,12 @@ void leArquivoMovimentacao(TipoListaMovimento *M)
     }
 
     /* Verifica se houve erro durante a leitura do arquivo */
-    if (ferror(arq))
+    if (ferror(arquivo))
     {
         printf("ERRO: Problema ao ler arquivo de movimentacoes!");
         erros++;
     }
 
     /* Fecha o arquivo após a leitura */
-    fclose(arq);
+    fclose(arquivo);
 }

@@ -3,7 +3,7 @@
 */
 
 // Objetivo e criar o main do programa
-#include "Funcoes.h"
+#include "funcoes.h"
 
 int main()
 {
@@ -19,10 +19,13 @@ int main()
     M.primeiro = NULL;
     M.ultimo = NULL;
 
+    // Le arquivo da conta
+    lerArquivoConta(&L);
+
     do
-    {   
+    {
         system("cls");
-        tela(); // Chama a função para desenhar a tela e o cabeçalho do sistema
+        tela();
         gotoxy(26, 5);
         printf(" ----- MENU DE PRINCIPAL -----\n");
 
@@ -39,10 +42,10 @@ int main()
         gotoxy(24, 17);
         printf("6 - Historico de Movimentacoes");
         gotoxy(24, 19);
-        printf("7 - Finalizar Programa");
+        printf("7 - Finalizar Programa e salvar o programa");
 
         // Lê a opção escolhida pelo usuário
-        gotoxy(07, 25);
+        gotoxy(07, 23);
         printf("Digite sua Opcao.: ");
         scanf("%d", &opcao);
 
@@ -54,10 +57,10 @@ int main()
             cadastrarConta(&L); // Chama a função para cadastrar uma conta
             break;
         case 2:
-            removerConta(&L); // Chama a função para remover uma conta
+            menuRemover(&L); // Chama a função para remover uma conta
             break;
         case 3:
-            consultaConta(&L); // Chama a função para consultar uma conta
+            alterarConta(&L); // Chama a função para alterar conta
             break;
         case 4:
             alterarConta(&L); // Chama a função para alterar uma conta
@@ -66,7 +69,7 @@ int main()
             movimentacaoFinanceira(&L, &M); // Chama a funcao para realizar movimentações financeiras
             break;
         case 6:
-            //historicoMovimentacoes(&M); // Chama a funcao para exibir o histórico de movimentações
+            // historicoMovimentacoes(&M); // Chama a funcao para exibir o histórico de movimentações
             break;
         case 7:
             // Finalizar Programa
@@ -83,6 +86,9 @@ int main()
         }
 
     } while (opcao != 7); // Continua no loop enquanto a opção escolhida não for 7 (Finalizar Programa)
+
+    // Salva arquivo da conta
+    salvarArquivoConta(&L);
 
     // Mensagem de encerramento do programa
     tela();

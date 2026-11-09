@@ -3,7 +3,7 @@
 */
 
 // Objetivo e criar o main do programa
-#include "Funcoes.h"
+#include "funcoes.h"
 
 int main()
 {

@@ -294,6 +294,7 @@ void menuRemover(TipoLista *L)
                 }
                 else
                 {
+                    system("cls");
                     tela();
                     gotoxy(24, 9);
                     printf("Remocao de conta cancelada.");

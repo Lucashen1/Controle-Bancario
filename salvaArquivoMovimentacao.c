@@ -1,7 +1,7 @@
 #include "funcoes.h" // Inclui funções auxiliares e definições
 
 // Função que salva todas as movimentações da lista em disco
-void salvaArquivoMovimentacao(TipoListaMovimento *M)
+void salvarArquivoMovimentacao(TipoListaMovimento *M)
 {
     // Abre o arquivo em modo binário de escrita
     FILE *arquivo = fopen("movimentacoes.dat", "wb");

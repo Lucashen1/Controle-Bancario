@@ -1,6 +1,6 @@
 #include "funcoes.h"
 
-void mostrarConta(reg_movimento movimento) // Função auxiliar para mostrar todos os dados de uma conta
+void mostraMovimento(reg_movimento movimento) // Função auxiliar para mostrar todos os dados de uma conta
 {
     gotoxy(27, 6);
     printf("SEQUENCIAL.........: %d", movimento.sequencial);

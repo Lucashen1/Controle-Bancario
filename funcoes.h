@@ -116,7 +116,8 @@ void cadastrarPosicao(TipoLista *L, ContaBancaria conta);
 void cadastrarUltimo(TipoLista *L, ContaBancaria conta);
 
 //Funcao teste para consulta
-void consultaConta(TipoLista *L);
+void consultarConta(TipoLista *L);
+void consultaMovimentacao(TipoListaMovimento *M);
 void mostrarConta(reg_conta Conta);
 void mostraMovimento(reg_movimento movimento);
 
@@ -130,9 +131,9 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M);
 void alterarConta(TipoLista *L);
 
 // Funcoes para ler e salvar as contas e as movimentações
-void leArquivoConta(TipoLista *L);
-void salvaArquivoConta(TipoLista *L);
-void leArquivoMovimentacao(TipoListaMovimento *M);
-void salvaArquivoMovimentacao(TipoListaMovimento *M);
+void lerArquivoConta(TipoLista *L);
+void salvarArquivoConta(TipoLista *L);
+void lerArquivoMovimentacao(TipoListaMovimento *M);
+void salvarArquivoMovimentacao(TipoListaMovimento *M);
 
 #endif

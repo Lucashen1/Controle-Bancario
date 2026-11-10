@@ -9,7 +9,7 @@ Consulta por codigo, posicao ou ordem crescente
 
 #include "funcoes.h"
 
-void consultaConta(TipoLista *L){
+void consultarConta(TipoLista *L){
 
     int op;
         

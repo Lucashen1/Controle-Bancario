@@ -1,6 +1,6 @@
 #include "funcoes.h" // Inclui o cabeçalho com estruturas e protótipos
 
-void leArquivoMovimentacao(TipoListaMovimento *M)
+void lerArquivoMovimentacao(TipoListaMovimento *M)
 {
     // Abre o arquivo de movimentações em modo binário para leitura 
     FILE *arquivo = fopen("movimentacoes.dat", "rb");

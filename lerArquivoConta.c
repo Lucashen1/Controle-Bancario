@@ -1,6 +1,6 @@
 #include "funcoes.h"
 
-void leArquivoConta(TipoLista *L)
+void lerArquivoConta(TipoLista *L)
 {
     FILE *arquivo = fopen("contas.dat", "rb"); // Abre o arquivo de contas em modo binário para leitura
 

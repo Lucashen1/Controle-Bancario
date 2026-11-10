@@ -102,7 +102,7 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
             gotoxy(9,26);
             printf("R$ ");
             gotoxy(13, 26);
-            scanf("%lf", &valorTransferencia);
+            scanf("%.lf", &valorTransferencia);
 
             if(valorTransferencia > pagador->conteudo.vl_limite){
 

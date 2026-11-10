@@ -30,7 +30,6 @@ void salvarArquivoConta(TipoLista *L)
             // Avança para a proxima conta
             p = p->proximo;
         }
-
-        fclose(arquivo);
     }
+     fclose(arquivo);
 }

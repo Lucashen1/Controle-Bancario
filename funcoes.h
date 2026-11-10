@@ -118,6 +118,7 @@ void cadastrarUltimo(TipoLista *L, ContaBancaria conta);
 //Funcao teste para consulta
 void consultaConta(TipoLista *L);
 void mostrarConta(reg_conta Conta);
+void mostraMovimento(reg_movimento movimento);
 
 //Funcao para remover cadastro de conta
 void menuRemover(TipoLista *L);

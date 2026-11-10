@@ -70,7 +70,7 @@ int main()
             movimentacaoFinanceira(&L, &M); // Chama a funcao para realizar movimentações financeiras
             break;
         case 6:
-            historicoMovimentacoes(&M); // Chama a funcao para exibir o histórico de movimentações
+            consultaMovimentacao(&M); // Chama a funcao para exibir o histórico de movimentações
             break;
         case 7:
             // Finalizar Programa

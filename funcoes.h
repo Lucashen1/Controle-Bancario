@@ -120,7 +120,7 @@ void consultaConta(TipoLista *L);
 void mostrarConta(reg_conta Conta);
 
 //Funcao para remover cadastro de conta
-void removerConta(TipoLista *L);
+void menuRemover(TipoLista *L);
 
 //Funcao para movimentacao financeira
 void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M);
@@ -131,7 +131,7 @@ void alterarConta(TipoLista *L);
 // Funcoes para ler e salvar as contas e as movimentações
 void leArquivoConta(TipoLista *L);
 void salvaArquivoConta(TipoLista *L);
-void leArquivoMovimentacao(TipoMovimeto *M);
-void salvaArquivoMovimentacao(TipoMovimeto *M);
+void leArquivoMovimentacao(TipoListaMovimento *M);
+void salvaArquivoMovimentacao(TipoListaMovimento *M);
 
 #endif

@@ -3,7 +3,7 @@
 void leArquivoMovimentacao(TipoListaMovimento *M)
 {
     // Abre o arquivo de movimentações em modo binário para leitura 
-    FILE *arq = fopen("movimentacoes.dat", "rb");
+    FILE *arquivo = fopen("movimentacoes.dat", "rb");
 
     // Se o arquivo não existe ainda, não é erro — é a primeira execução
     if (arquivo == NULL) 
@@ -14,7 +14,7 @@ void leArquivoMovimentacao(TipoListaMovimento *M)
     reg_movimento mov; //Estrutura temporária para leitura
 
     // Lê registros enquanto houver blocos completos no arquivo
-    while (fread(&mov, sizeof(reg_movimento), 1, arq) == 1)
+    while (fread(&mov, sizeof(reg_movimento), 1, arquivo) == 1)
     {
         // Aloca memória para um novo nó da lista duplamente encadeada
         Movimentacao novo = (Movimentacao) malloc(sizeof(TipoMovimento));

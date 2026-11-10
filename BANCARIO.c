@@ -70,7 +70,7 @@ int main()
             movimentacaoFinanceira(&L, &M); // Chama a funcao para realizar movimentações financeiras
             break;
         case 6:
-            // historicoMovimentacoes(&M); // Chama a funcao para exibir o histórico de movimentações
+            historicoMovimentacoes(&M); // Chama a funcao para exibir o histórico de movimentações
             break;
         case 7:
             // Finalizar Programa
@@ -90,7 +90,7 @@ int main()
 
     // Salva arquivo da conta e movimentação
     salvaArquivoConta(&L);
-    salvaArquivoMovementacao(&M);
+    salvaArquivoMovimentacao(&M);
 
     // Mensagem de encerramento do programa
     tela();

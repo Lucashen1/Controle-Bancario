@@ -1,7 +1,7 @@
 // Aluno: Joao Vitor Bernardes RA 438381 - 2026
 #include "funcoes.h"
 
-void removerConta(TipoLista *L)
+void menuRemover(TipoLista *L)
 {
     int opcao; // Variável para armazenar a opção do usuário
 

@@ -4,7 +4,7 @@ RA: 424778-2026
 TURMA: 2C
 DATA: 06/11/2026
 
-Tela para movimentacao financeira
+Funcao para movimentacao financeira
 */
 
 #include "funcoes.h"
@@ -15,8 +15,10 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
 
     int codigoPagador, codigoRecebedor;
     ContaBancaria pagador, recebedor;
+    reg_movimento movimento;
     double valorTransferencia;
-    Movimentacao novo;
+    Movimentacao novo, aux;
+    
 
     gotoxy(9,25);
     printf("Digite o codigo do pagador");
@@ -117,20 +119,36 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
                 printf("Movimentacao finalizada");
                 getch();
                 return;
-
             }
-
 
         }
 
 
         recebedor->conteudo.vl_saldo += valorTransferencia;
 
+        movimento.sequencial = movimento.codigo_conta * 34;
+        movimento.codigo_conta = pagador->conteudo.codigo_conta;
+        movimento.vl_movimento = valorTransferencia;
+        movimento.vl_saldo = pagador->conteudo.vl_saldo;
+
         novo = (Movimentacao)malloc(sizeof(TipoMovimento));
 
-        if
-        
-        
+        novo->conteudo = movimento;
+
+        if(M->primeiro == NULL){
+
+            M->primeiro = novo;
+            M->ultimo = novo;
+            novo->proximo = NULL;
+
+        } else {
+
+            aux = M->ultimo;
+            M->ultimo = novo;
+            aux->proximo = novo;
+            novo->proximo = NULL;
+
+        }
 
 
 

@@ -24,7 +24,7 @@ void leArquivoConta(TipoLista *L)
         novo->proximo = NULL;
 
         // Se a lista estiver vazia, o nó se torna o primeiro E o ultimo
-        if (L->primeiro = NULL)
+        if (L->primeiro == NULL)
         {
             L->primeiro = novo;
             L->primeiro = novo;
@@ -35,8 +35,6 @@ void leArquivoConta(TipoLista *L)
             L->ultimo->proximo = novo;
             L->ultimo = novo;
         }
-
-        // Fecha o arquivo apos leitura.
-        fclose(arquivo);
     }
+            fclose(arquivo); // Fecha o arquivo
 }

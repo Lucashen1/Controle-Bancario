@@ -35,8 +35,6 @@ void leArquivoConta(TipoLista *L)
             L->ultimo->proximo = novo;
             L->ultimo = novo;
         }
-
-        // Fecha o arquivo apos leitura.
-        fclose(arquivo);
     }
+            fclose(arquivo); // Fecha o arquivo
 }

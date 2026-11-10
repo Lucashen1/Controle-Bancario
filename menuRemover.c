@@ -66,11 +66,14 @@ void menuRemover(TipoLista *L)
                 }
                 free(inicio); // Libera a memória da conta removida
 
+                system("cls");
+                tela();
                 gotoxy(24, 9);
                 printf("Conta removida com sucesso.");
             }
             else
             {
+                system("cls");
                 tela();
                 gotoxy(24, 9);
                 printf("Remocao de conta cancelada.");
@@ -128,12 +131,14 @@ void menuRemover(TipoLista *L)
 
                 free(final); // Libera a memória da conta removida
 
+                system("cls");
                 tela();
                 gotoxy(24, 9);
                 printf("Conta removida com sucesso.");
             }
             else
             {
+                system("cls");
                 tela();
                 gotoxy(24, 9);
                 printf("Remocao de conta cancelada.");
@@ -204,6 +209,7 @@ void menuRemover(TipoLista *L)
                         free(posicaoEspecifica); // Libera a memória da conta removida
 
                         tela();
+                        system("cls");
                         gotoxy(24, 9);
                         printf("Conta removida com sucesso.");
                     }
@@ -213,6 +219,7 @@ void menuRemover(TipoLista *L)
             {
 
                 // Usuario cancelou a remocao da conta
+                system("cls");
                 tela();
                 gotoxy(24, 9);
                 printf("Remocao de conta cancelada.");

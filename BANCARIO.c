@@ -61,7 +61,7 @@ int main()
             menuRemover(&L); // Chama a função para remover uma conta
             break;
         case 3:
-            alterarConta(&L); // Chama a função para alterar conta
+            consultarConta(&L); // Chama a função para alterar conta
             break;
         case 4:
             alterarConta(&L); // Chama a função para alterar uma conta

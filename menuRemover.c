@@ -287,7 +287,8 @@ void menuRemover(TipoLista *L)
                     }
 
                     free(atualCodigo); // Libera a memória da conta removida
-
+                    
+                    system("cls");
                     tela();
                     gotoxy(24, 9);
                     printf("Conta removida com sucesso.");

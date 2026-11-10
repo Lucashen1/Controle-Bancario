@@ -9,9 +9,12 @@ Funcao para movimentacao financeira
 
 #include "funcoes.h"
 
+
 void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
 
+
     telaMovimentacao();
+
 
     int codigoPagador, codigoRecebedor;
     ContaBancaria pagador, recebedor;
@@ -91,37 +94,36 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
         gotoxy(66, 20);
         printf("%s", recebedor->conteudo.status);
 
-        while (valorTransferencia > pagador->conteudo.vl_limite)
+        do
         {
-
             limpaMsg();
             limpaOP();
+
             gotoxy(9,25);
-            printf("Valor da transferencia ou 0 para cancelar");
+            printf("Valor da transferencia ou 0 para cancelar:");
 
             gotoxy(9,26);
             printf("R$ ");
-            gotoxy(13, 26);
-            scanf("%.lf", &valorTransferencia);
+            scanf("%lf", &valorTransferencia);
 
-            if(valorTransferencia > pagador->conteudo.vl_limite){
-
-                limpaMsg();
-                limpaOP();
-                gotoxy(9,25);
-                printf("Valor acima do limite");
-                getch();
-
-            } else if(valorTransferencia == 0){
-
+            if(valorTransferencia == 0)
+            {
                 limpaMsg();
                 gotoxy(9,25);
-                printf("Movimentacao finalizada");
+                printf("Movimentacao cancelada");
                 getch();
                 return;
             }
 
-        }
+            if(valorTransferencia > pagador->conteudo.vl_limite)
+            {
+                limpaMsg();
+                gotoxy(9,25);
+                printf("Valor acima do limite!");
+                getch();
+            }
+
+        } while(valorTransferencia > pagador->conteudo.vl_limite);
 
 
         recebedor->conteudo.vl_saldo += valorTransferencia;

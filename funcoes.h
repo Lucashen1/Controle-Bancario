@@ -17,6 +17,7 @@ DATA: 03/11/2026
 #include <windows.h>
 #include<locale.h>
 #include<string.h>
+#include<math.h>
 
 
 /*-----------CONTA BANCARIA------------*/

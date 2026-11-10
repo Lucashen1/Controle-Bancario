@@ -46,8 +46,9 @@ int main()
         printf("7 - Finalizar Programa e salvar o programa");
 
         // Lê a opção escolhida pelo usuário
-        gotoxy(07, 23);
+        gotoxy(07, 25);
         printf("Digite sua Opcao.: ");
+        gotoxy(9,25);
         scanf("%d", &opcao);
 
         system("cls"); // Limpa a tela

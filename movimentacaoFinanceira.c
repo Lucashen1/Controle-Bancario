@@ -19,7 +19,7 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
     int codigoPagador, codigoRecebedor;
     ContaBancaria pagador, recebedor;
     reg_movimento movimento;
-    double valorTransferencia;
+    double valorTransferencia, saldoMaisLimite;
     Movimentacao novo, aux;
     
 
@@ -29,6 +29,7 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
     scanf("%d", &codigoPagador);
 
     pagador = buscarConta(L, codigoPagador);
+    saldoMaisLimite = pagador->conteudo.vl_saldo + pagador->conteudo.vl_limite;
 
     if(pagador == NULL){
 
@@ -115,7 +116,8 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
                 return;
             }
 
-            if(valorTransferencia > pagador->conteudo.vl_limite)
+            
+            if(valorTransferencia > saldoMaisLimite)
             {
                 limpaMsg();
                 gotoxy(9,25);
@@ -123,12 +125,49 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
                 getch();
             }
 
-        } while(valorTransferencia > pagador->conteudo.vl_limite);
+        } while(valorTransferencia > saldoMaisLimite);
 
+        limpaMsg();
+        limpaOP();
+        gotoxy(9,25);
+        printf("Digite a data da movimentacao");
+        fflush(stdin);
+        gotoxy(9,26);
+        fgets(movimento.dt_movimento, 11, stdin);
+
+        limpaMsg();
+        limpaOP();
+        gotoxy(9,25);
+        printf("Digite o nome do favorecido");
+        fflush(stdin);
+        gotoxy(9,26);
+        fgets(movimento.ds_favorecido, 50, stdin);
+
+        limpaMsg();
+        limpaOP();
+        gotoxy(9,25);
+        printf("Transferencia no credito ou debito?");
+        fflush(stdin);
+        gotoxy(9,26);
+        fgets(movimento.tp_movimento, 15, stdin);
+
+        if(valorTransferencia > pagador->conteudo.vl_saldo){
+
+            pagador->conteudo.vl_saldo -= valorTransferencia;
+            double valor = fabs(pagador->conteudo.vl_saldo);
+            pagador->conteudo.vl_saldo = 0;
+            pagador->conteudo.vl_limite -= valor;
+
+        } else {
+
+            pagador->conteudo.vl_saldo -= valorTransferencia;
+
+        }
 
         recebedor->conteudo.vl_saldo += valorTransferencia;
 
-        movimento.sequencial = movimento.codigo_conta * 34;
+        
+        movimento.sequencial = pagador->conteudo.codigo_conta * 34;
         movimento.codigo_conta = pagador->conteudo.codigo_conta;
         movimento.vl_movimento = valorTransferencia;
         movimento.vl_saldo = pagador->conteudo.vl_saldo;
@@ -152,12 +191,7 @@ void movimentacaoFinanceira(TipoLista *L, TipoListaMovimento *M){
 
         }
 
-
-
     }
-
-
-
 
 
 }

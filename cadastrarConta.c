@@ -85,7 +85,7 @@ void cadastrarConta(TipoLista *L){
         scanf("%lf", &conta.vl_saldo); 
 
         //Limite de credito
-        conta.vl_limite = conta.vl_saldo + (conta.vl_saldo * 0.3);
+        conta.vl_limite = conta.vl_saldo + (conta.vl_saldo * 0.1);
         gotoxy(50, 18);
         printf("%.2f", conta.vl_limite);
 

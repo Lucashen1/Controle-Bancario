@@ -27,7 +27,7 @@ void lerArquivoConta(TipoLista *L)
         if (L->primeiro == NULL)
         {
             L->primeiro = novo;
-            L->primeiro = novo;
+            L->ultimo = novo;
         }
         else
         {

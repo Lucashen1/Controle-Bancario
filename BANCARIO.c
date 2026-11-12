@@ -48,7 +48,7 @@ int main()
         // Lê a opção escolhida pelo usuário
         gotoxy(07, 25);
         printf("Digite sua Opcao.: ");
-        gotoxy(9,25);
+        gotoxy(9,26);
         scanf("%d", &opcao);
 
         system("cls"); // Limpa a tela
